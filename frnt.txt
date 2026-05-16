@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RoadToPlaced — Your Path to Placement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD93D;
+      --orange: #FF6B35;
+      --pink: #FF3CAC;
+      --purple: #7B2FBE;
+      --cyan: #00D4FF;
+      --green: #06D6A0;
+      --dark: #0D0D0D;
+      --card-bg: #141414;
+      --text: #F5F5F5;
+      --muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; color: white !important; }
+
+    /* PROFILE TOP RIGHT */
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      position: relative;
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .profile-trigger:hover { background: rgba(255,255,255,0.1); border-color: rgba(0,212,255,0.4); }
+
+    .profile-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .profile-name-small { font-size: 0.82rem; font-weight: 600; color: var(--text); white-space: nowrap; }
+    .profile-chevron { font-size: 0.6rem; color: var(--muted); transition: transform 0.2s; }
+    .profile-trigger.open .profile-chevron { transform: rotate(180deg); }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 1rem);
+      right: 0;
+      width: 300px;
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      display: none;
+      z-index: 999;
+      animation: dropDown 0.25s ease;
+    }
+
+    .profile-dropdown.open { display: block; }
+
+    @keyframes dropDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pd-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .pd-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(0,212,255,0.2);
+    }
+
+    .pd-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 0.2rem; }
+    .pd-role { font-size: 0.72rem; color: var(--cyan); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .pd-status {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .pd-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    .pd-details { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
+    .pd-detail { display: flex; align-items: center; gap: 0.7rem; font-size: 0.8rem; color: var(--muted); }
+
+    .pd-detail-icon {
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .pd-detail span { color: var(--text); font-weight: 500; }
+    .pd-links { display: flex; gap: 0.6rem; }
+
+    .pd-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .pd-link:hover { transform: translateY(-2px); opacity: 0.85; }
+    .pd-link-portfolio { background: linear-gradient(135deg, var(--cyan), var(--purple)); color: white; }
+    .pd-link-email { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); color: var(--text); }
+
+    .pd-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .pd-skill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,107,53,0.15) 0%, rgba(255,60,172,0.08) 50%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,217,61,0.1);
+      border: 1px solid rgba(255,217,61,0.3);
+      color: var(--yellow);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .hero h1 .line1 { display: block; color: var(--text); }
+    .hero h1 .line2 {
+      display: block;
+      background: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(255,107,53,0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,107,53,0.5); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+    .stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    section { position: relative; z-index: 1; }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -1px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.6;
+    }
+
+    /* DOMAINS */
+    #domains { padding: 6rem 2rem; background: linear-gradient(180deg, var(--dark) 0%, #111 100%); }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .domain-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.8rem;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .domain-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 16px;
+    }
+
+    .domain-card:hover { transform: translateY(-5px); }
+    .domain-card:hover::before { opacity: 1; }
+
+    .domain-card.web::before { background: linear-gradient(135deg, rgba(0,212,255,0.08), transparent); }
+    .domain-card.web:hover { border-color: var(--cyan); box-shadow: 0 8px 30px rgba(0,212,255,0.15); }
+    .domain-card.ai::before { background: linear-gradient(135deg, rgba(123,47,190,0.12), transparent); }
+    .domain-card.ai:hover { border-color: var(--purple); box-shadow: 0 8px 30px rgba(123,47,190,0.2); }
+    .domain-card.mobile::before { background: linear-gradient(135deg, rgba(6,214,160,0.1), transparent); }
+    .domain-card.mobile:hover { border-color: var(--green); box-shadow: 0 8px 30px rgba(6,214,160,0.15); }
+    .domain-card.cloud::before { background: linear-gradient(135deg, rgba(255,217,61,0.08), transparent); }
+    .domain-card.cloud:hover { border-color: var(--yellow); box-shadow: 0 8px 30px rgba(255,217,61,0.15); }
+    .domain-card.security::before { background: linear-gradient(135deg, rgba(255,107,53,0.1), transparent); }
+    .domain-card.security:hover { border-color: var(--orange); box-shadow: 0 8px 30px rgba(255,107,53,0.2); }
+    .domain-card.data::before { background: linear-gradient(135deg, rgba(255,60,172,0.1), transparent); }
+    .domain-card.data:hover { border-color: var(--pink); box-shadow: 0 8px 30px rgba(255,60,172,0.15); }
+    .domain-card.game::before { background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(123,47,190,0.08)); }
+    .domain-card.game:hover { border-color: #a855f7; box-shadow: 0 8px 30px rgba(168,85,247,0.2); }
+    .domain-card.design::before { background: linear-gradient(135deg, rgba(255,60,172,0.08), rgba(255,107,53,0.08)); }
+    .domain-card.design:hover { border-color: var(--pink); box-shadow: 0 8px 30px rgba(255,60,172,0.2); }
+
+    .domain-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .domain-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .domain-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 1rem; }
+
+    .domain-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-cyan { background: rgba(0,212,255,0.12); color: var(--cyan); }
+    .tag-purple { background: rgba(123,47,190,0.15); color: #c084fc; }
+    .tag-green { background: rgba(6,214,160,0.12); color: var(--green); }
+    .tag-yellow { background: rgba(255,217,61,0.12); color: var(--yellow); }
+    .tag-orange { background: rgba(255,107,53,0.12); color: var(--orange); }
+    .tag-pink { background: rgba(255,60,172,0.12); color: var(--pink); }
+    .tag-violet { background: rgba(168,85,247,0.12); color: #c084fc; }
+
+    .domain-arrow {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .domain-card:hover .domain-arrow { background: rgba(255,255,255,0.15); transform: rotate(45deg); }
+
+    /* HOW IT WORKS */
+    #how { padding: 6rem 2rem; }
+
+    .steps {
+      display: flex;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 2.2rem;
+      left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--pink), var(--purple));
+      opacity: 0.3;
+    }
+
+    .step { flex: 1; min-width: 180px; max-width: 220px; text-align: center; padding: 0 1rem; position: relative; }
+
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      margin: 0 auto 1.2rem;
+      position: relative; z-index: 1;
+    }
+
+    .step:nth-child(1) .step-num { background: linear-gradient(135deg, var(--yellow), var(--orange)); color: var(--dark); }
+    .step:nth-child(2) .step-num { background: linear-gradient(135deg, var(--orange), var(--pink)); color: white; }
+    .step:nth-child(3) .step-num { background: linear-gradient(135deg, var(--pink), var(--purple)); color: white; }
+    .step:nth-child(4) .step-num { background: linear-gradient(135deg, var(--purple), var(--cyan)); color: white; }
+
+    .step-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* PLACEMENT */
+    #placement { padding: 6rem 2rem; background: #111; }
+
+    .placement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .placement-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .placement-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+    .placement-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .placement-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .placement-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    .cta-banner {
+      margin: 4rem auto;
+      max-width: 900px;
+      padding: 3.5rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,60,172,0.15), rgba(123,47,190,0.15));
+      border: 1px solid rgba(255,107,53,0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before { content: '🚀'; position: absolute; font-size: 10rem; top: -2rem; right: -1rem; opacity: 0.05; }
+    .cta-banner h2 { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.8rem; }
+    .cta-banner p { color: var(--muted); margin-bottom: 2rem; }
+
+    /* ADMIN SECTION */
+    #admin { padding: 6rem 2rem; background: var(--dark); }
+
+    .admin-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(123,47,190,0.05), rgba(255,60,172,0.05));
+      pointer-events: none;
+    }
+
+    .admin-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; position: relative; z-index: 1; }
+
+    .admin-avatar {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,212,255,0.25);
+    }
+
+    .admin-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      z-index: -1;
+      animation: rotateBorder 4s linear infinite;
+    }
+
+    @keyframes rotateBorder {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .admin-badge-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+
+    .admin-role-badge {
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(123,47,190,0.15));
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--cyan);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .admin-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .admin-status::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .admin-info { position: relative; z-index: 1; }
+    .admin-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--orange); margin-bottom: 0.5rem; }
+
+    .admin-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, var(--text), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
+    }
+
+    .admin-tagline { font-size: 1rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .admin-details { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+
+    .admin-detail-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.88rem; color: var(--text); }
+
+    .admin-detail-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .admin-detail-text { color: var(--muted); }
+    .admin-detail-text span { color: var(--text); font-weight: 500; }
+    .admin-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    .admin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .admin-link:hover { transform: translateY(-2px); }
+    .link-portfolio { background: linear-gradient(135deg, var(--cyan), var(--purple)); color: white; box-shadow: 0 4px 20px rgba(0,212,255,0.2); }
+    .link-portfolio:hover { box-shadow: 0 8px 30px rgba(0,212,255,0.35); }
+    .link-email { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: var(--text); }
+    .link-email:hover { background: rgba(255,255,255,0.12); }
+
+    .admin-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+
+    .skill-chip {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #161616;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: popIn 0.3s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--text);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.15); }
+    .modal-domain-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+    .modal-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .modal-subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    .roadmap-steps { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .roadmap-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+
+    .rs-num {
+      min-width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+
+    .rs-content { flex: 1; }
+    .rs-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .rs-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+    /* FOOTER */
+    footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer .logo { font-size: 1.2rem; margin-bottom: 0.5rem; display: block; }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .steps::before { display: none; }
+      .cta-banner { padding: 2rem 1.5rem; }
+      .cta-banner h2 { font-size: 1.6rem; }
+      .admin-wrapper { grid-template-columns: 1fr; text-align: center; padding: 2rem 1.5rem; }
+      .admin-avatar-wrap { margin: 0 auto; }
+      .admin-links { justify-content: center; }
+      .admin-skills { justify-content: center; }
+      .admin-detail-item { justify-content: center; }
+      .profile-name-small { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">RoadToPlaced</div>
+    <ul class="nav-links">
+      <li><a href="#domains">Domains</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#placement">Placement Prep</a></li>
+      <li><a href="#admin">About Creator</a></li>
+      <li><a href="#domains" class="nav-cta">Get Started →</a></li>
+    </ul>
+
+    <!-- PROFILE TOP RIGHT -->
+    <div class="profile-trigger" id="profileTrigger" onclick="toggleProfile()">
+      <div class="profile-avatar">👨‍💻</div>
+      <span class="profile-name-small">Nirmal Raju</span>
+      <span class="profile-chevron">▼</span>
+
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="pd-top">
+          <div class="pd-avatar">👨‍💻</div>
+          <div>
+            <div class="pd-name">Boola Nirmal Raju</div>
+            <div class="pd-role">☁️ Aspiring Cloud Engineer</div>
+            <div class="pd-status">Open to Opportunities</div>
+          </div>
+        </div>
+        <div class="pd-details">
+          <div class="pd-detail">
+            <div class="pd-detail-icon">🎓</div>
+            <div>GVP College of <span>Engineering & Technology</span></div>
+          </div>
+          <div class="pd-detail">
+            <div class="pd-detail-icon">📚</div>
+            <div><span>B.Tech CSE</span> · 1st Year</div>
+          </div>
+          <div class="pd-detail">
+            <div class="pd-detail-icon">📧</div>
+            <div><span>nirmalboola7@gmail.com</span></div>
+          </div>
+        </div>
+        <div class="pd-links">
+          <a href="https://nirmalboola7.github.io/nirmal--portfolio/" target="_blank" class="pd-link pd-link-portfolio">🌐 Portfolio</a>
+          <a href="mailto:nirmalboola7@gmail.com" class="pd-link pd-link-email">📧 Email</a>
+        </div>
+        <div class="pd-skills">
+          <span class="pd-skill">☁️ Cloud</span>
+          <span class="pd-skill">🐳 Docker</span>
+          <span class="pd-skill">⚙️ DevOps</span>
+          <span class="pd-skill">🐧 Linux</span>
+          <span class="pd-skill">🐍 Python</span>
+          <span class="pd-skill">🔧 Git</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">🎯 Zero to Placed — Structured & Free</div>
+    <h1>
+      <span class="line1">Your Roadmap to</span>
+      <span class="line2">Getting Placed</span>
+    </h1>
+    <p>Pick your domain. Follow the path. Land your dream job. Step-by-step roadmaps built for students — from absolute beginner to placement-ready.</p>
+    <div class="hero-btns">
+      <a href="#domains" class="btn-primary">Explore Roadmaps 🗺️</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Domains</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Free</div></div>
+      <div class="stat-item"><div class="stat-num">0→</div><div class="stat-label">To Placed</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Resources</div></div>
+    </div>
+  </section>
+
+  <!-- DOMAINS -->
+  <section id="domains">
+    <div class="section-label">Choose Your Path</div>
+    <h2 class="section-title">Pick Your Domain</h2>
+    <p class="section-sub">Every roadmap takes you from zero knowledge to placement-ready with curated resources at every step.</p>
+    <div class="domains-grid">
+      <div class="domain-card web" onclick="openModal('web')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">🌐</span>
+        <div class="domain-name">Web Development</div>
+        <div class="domain-desc">HTML → CSS → JS → React → Node.js → Deployment. Full stack path covered.</div>
+        <span class="domain-tag tag-cyan">🔵 Full Stack</span>
+      </div>
+      <div class="domain-card ai" onclick="openModal('ai')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">🤖</span>
+        <div class="domain-name">AI / Machine Learning</div>
+        <div class="domain-desc">Math fundamentals → Python → ML → Deep Learning → Projects → MLOps.</div>
+        <span class="domain-tag tag-purple">🟣 High Demand</span>
+      </div>
+      <div class="domain-card mobile" onclick="openModal('mobile')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">📱</span>
+        <div class="domain-name">Mobile Development</div>
+        <div class="domain-desc">Flutter or React Native → UI → APIs → Publish on App/Play Store.</div>
+        <span class="domain-tag tag-green">🟢 Cross Platform</span>
+      </div>
+      <div class="domain-card cloud" onclick="openModal('cloud')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">☁️</span>
+        <div class="domain-name">Cloud & DevOps</div>
+        <div class="domain-desc">Linux → Git → Docker → Kubernetes → AWS/GCP → CI/CD pipelines.</div>
+        <span class="domain-tag tag-yellow">🟡 High Salary</span>
+      </div>
+      <div class="domain-card security" onclick="openModal('security')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">🔐</span>
+        <div class="domain-name">Cybersecurity</div>
+        <div class="domain-desc">Networking → Linux → Ethical Hacking → CTFs → CEH / CompTIA certs.</div>
+        <span class="domain-tag tag-orange">🟠 Growing Fast</span>
+      </div>
+      <div class="domain-card data" onclick="openModal('data')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">📊</span>
+        <div class="domain-name">Data Science</div>
+        <div class="domain-desc">Statistics → Python → Pandas → Visualization → ML → SQL → Portfolio.</div>
+        <span class="domain-tag tag-pink">🩷 Data Driven</span>
+      </div>
+      <div class="domain-card game" onclick="openModal('game')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">🎮</span>
+        <div class="domain-name">Game Development</div>
+        <div class="domain-desc">C# / Unity or Unreal → 2D → 3D → Physics → Publish your game.</div>
+        <span class="domain-tag tag-violet">🟣 Creative Tech</span>
+      </div>
+      <div class="domain-card design" onclick="openModal('design')">
+        <div class="domain-arrow">↗</div>
+        <span class="domain-icon">🎨</span>
+        <div class="domain-name">UI/UX Design</div>
+        <div class="domain-desc">Design principles → Figma → User Research → Prototyping → Portfolio.</div>
+        <span class="domain-tag tag-pink">🩷 Creative</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">A simple 4-step system that takes you from clueless to career-ready.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Pick a Domain</div><div class="step-desc">Choose the tech field that excites you most from our curated list.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Follow the Roadmap</div><div class="step-desc">Learn step-by-step with handpicked free resources at every milestone.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Build Projects</div><div class="step-desc">Apply your skills by building real projects that impress recruiters.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Get Placed</div><div class="step-desc">Use our placement prep kit — resume, DSA, interviews — and land the job!</div></div>
+    </div>
+  </section>
+
+  <!-- PLACEMENT PREP -->
+  <section id="placement">
+    <div class="section-label">Final Mile</div>
+    <h2 class="section-title">Placement Prep Kit</h2>
+    <p class="section-sub">Everything you need to crack interviews and land your first tech job.</p>
+    <div class="placement-grid">
+      <div class="placement-card"><div class="placement-icon">💡</div><div class="placement-title">DSA Mastery</div><div class="placement-desc">Arrays, trees, graphs, DP — topic-wise structured practice for coding rounds.</div></div>
+      <div class="placement-card"><div class="placement-icon">📄</div><div class="placement-title">Resume Builder Tips</div><div class="placement-desc">What recruiters look for. ATS-friendly templates and project highlights.</div></div>
+      <div class="placement-card"><div class="placement-icon">🎤</div><div class="placement-title">Interview Prep</div><div class="placement-desc">HR + Technical rounds. Common questions, how to answer, mock interview tips.</div></div>
+      <div class="placement-card"><div class="placement-icon">🔗</div><div class="placement-title">LinkedIn & GitHub</div><div class="placement-desc">Optimize your online presence so recruiters come to you.</div></div>
+      <div class="placement-card"><div class="placement-icon">🏢</div><div class="placement-title">Company Roadmaps</div><div class="placement-desc">FAANG, startups, service companies — tailored prep for each type.</div></div>
+      <div class="placement-card"><div class="placement-icon">🧠</div><div class="placement-title">System Design</div><div class="placement-desc">For experienced roles — scalability, databases, architecture basics.</div></div>
+    </div>
+    <div class="cta-banner" style="margin-top:5rem;">
+      <h2>Ready to Start Your Journey?</h2>
+      <p>Pick a domain and follow the roadmap. Your placement story starts today.</p>
+      <a href="#domains" class="btn-primary">View All Roadmaps →</a>
+    </div>
+  </section>
+
+  <!-- ADMIN PROFILE -->
+  <section id="admin">
+    <div class="section-label">The Creator</div>
+    <h2 class="section-title">About the Admin</h2>
+    <p class="section-sub">The mind behind RoadToPlaced — building tools to help students reach their goals.</p>
+    <div class="admin-wrapper">
+      <div class="admin-avatar-wrap">
+        <div class="admin-avatar">👨‍💻</div>
+        <div class="admin-badge-wrap">
+          <span class="admin-role-badge">☁️ Aspiring Cloud Engineer</span>
+          <span class="admin-status">Open to Opportunities</span>
+        </div>
+      </div>
+      <div class="admin-info">
+        <div class="admin-label">Meet the Creator</div>
+        <div class="admin-name">Boola Nirmal Raju</div>
+        <div class="admin-tagline">B.Tech CSE Student · Cloud Enthusiast · Builder</div>
+        <div class="admin-details">
+          <div class="admin-detail-item">
+            <div class="admin-detail-icon">🎓</div>
+            <div class="admin-detail-text"><span>GVP College of Engineering & Technology</span></div>
+          </div>
+          <div class="admin-detail-item">
+            <div class="admin-detail-icon">📚</div>
+            <div class="admin-detail-text"><span>B.Tech CSE</span> · 1st Year</div>
+          </div>
+          <div class="admin-detail-item">
+            <div class="admin-detail-icon">☁️</div>
+            <div class="admin-detail-text">Specializing in <span>Cloud & DevOps</span></div>
+          </div>
+          <div class="admin-detail-item">
+            <div class="admin-detail-icon">📧</div>
+            <div class="admin-detail-text"><span>nirmalboola7@gmail.com</span></div>
+          </div>
+        </div>
+        <div class="admin-links">
+          <a href="https://nirmalboola7.github.io/nirmal--portfolio/" target="_blank" class="admin-link link-portfolio">🌐 View Portfolio</a>
+          <a href="mailto:nirmalboola7@gmail.com" class="admin-link link-email">📧 Send Email</a>
+        </div>
+        <div class="admin-skills">
+          <span class="skill-chip">☁️ Cloud Computing</span>
+          <span class="skill-chip">🐳 Docker</span>
+          <span class="skill-chip">⚙️ DevOps</span>
+          <span class="skill-chip">🐧 Linux</span>
+          <span class="skill-chip">🌐 Web Dev</span>
+          <span class="skill-chip">🐍 Python</span>
+          <span class="skill-chip">🔧 Git & GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="logo">RoadToPlaced</span>
+    <p>Built for students. Free forever. From zero to placed. 🚀</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal" id="modalBox">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleProfile() {
+      const trigger = document.getElementById('profileTrigger');
+      const dropdown = document.getElementById('profileDropdown');
+      trigger.classList.toggle('open');
+      dropdown.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      const trigger = document.getElementById('profileTrigger');
+      if (!trigger.contains(e.target)) {
+        trigger.classList.remove('open');
+        document.getElementById('profileDropdown').classList.remove('open');
+      }
+    });
+
+    const roadmaps = {
+      web: {
+        icon: '🌐', title: 'Web Development Roadmap',
+        subtitle: 'From HTML basics to Full Stack Developer — placement ready',
+        steps: [
+          { title: 'Internet & How Web Works', desc: 'DNS, HTTP/HTTPS, browsers, domains. Understand the foundation before writing code.' },
+          { title: 'HTML & CSS Fundamentals', desc: 'Semantic HTML, Flexbox, Grid, responsive design, accessibility basics.' },
+          { title: 'JavaScript Core', desc: 'Variables, functions, DOM, events, ES6+, async/await, fetch API.' },
+          { title: 'Version Control with Git', desc: 'Git basics, GitHub, branching, pull requests — essential for every developer.' },
+          { title: 'React.js (Frontend Framework)', desc: 'Components, hooks, state management, routing with React Router.' },
+          { title: 'Backend — Node.js & Express', desc: 'REST APIs, middleware, authentication, connecting to databases.' },
+          { title: 'Databases — SQL & NoSQL', desc: 'MySQL / PostgreSQL basics + MongoDB for NoSQL use cases.' },
+          { title: 'Build 3 Full Stack Projects', desc: 'Todo app → Blog platform → E-commerce site. Push to GitHub.' },
+          { title: 'Deployment & DevOps Basics', desc: 'Deploy on Vercel/Netlify (frontend), Railway/Render (backend), basic CI/CD.' },
+          { title: 'Placement Prep', desc: 'DSA in JS, system design basics, mock interviews, optimize LinkedIn & GitHub.' },
+        ]
+      },
+      ai: {
+        icon: '🤖', title: 'AI / Machine Learning Roadmap',
+        subtitle: 'From math to models — become an ML Engineer',
+        steps: [
+          { title: 'Math for ML', desc: 'Linear algebra, probability, statistics, calculus intuition — Khan Academy & 3Blue1Brown.' },
+          { title: 'Python for ML', desc: 'NumPy, Pandas, Matplotlib — the core toolkit of every data scientist.' },
+          { title: 'Machine Learning Basics', desc: 'Regression, classification, clustering — Andrew Ngs ML course is the gold standard.' },
+          { title: 'Deep Learning', desc: 'Neural networks, CNNs, RNNs, transformers using TensorFlow or PyTorch.' },
+          { title: 'ML Projects', desc: 'Image classifier → Sentiment analysis → Price predictor. Share on Kaggle & GitHub.' },
+          { title: 'NLP & LLMs Basics', desc: 'Text processing, embeddings, using HuggingFace models, prompt engineering.' },
+          { title: 'MLOps & Deployment', desc: 'Deploy models with FastAPI, Docker, basic cloud (AWS SageMaker or GCP Vertex AI).' },
+          { title: 'Placement Prep', desc: 'ML interview questions, statistics revision, system design for ML, take Kaggle competitions.' },
+        ]
+      },
+      mobile: {
+        icon: '📱', title: 'Mobile Development Roadmap',
+        subtitle: 'Build cross-platform apps and ship to millions',
+        steps: [
+          { title: 'Programming Basics', desc: 'Dart (for Flutter) or JavaScript (for React Native). Pick one framework.' },
+          { title: 'Flutter / React Native Fundamentals', desc: 'Widgets/components, layouts, navigation, state management.' },
+          { title: 'UI Design for Mobile', desc: 'Material Design, Human Interface Guidelines, responsive layouts, animations.' },
+          { title: 'Working with APIs', desc: 'Fetch data from REST APIs, handle JSON, display in lists.' },
+          { title: 'Local Storage & Databases', desc: 'SQLite, AsyncStorage, Hive — persist data on the device.' },
+          { title: 'Authentication & Firebase', desc: 'Login/signup with Firebase Auth, Firestore for real-time data.' },
+          { title: 'Build & Publish 2 Apps', desc: 'Build a real app (e.g. Notes app, Weather app) and publish to Play Store/App Store.' },
+          { title: 'Placement Prep', desc: 'DSA practice, mobile-specific interview questions, portfolio of published apps.' },
+        ]
+      },
+      cloud: {
+        icon: '☁️', title: 'Cloud & DevOps Roadmap',
+        subtitle: 'Automate, scale and deploy — the backbone of modern tech',
+        steps: [
+          { title: 'Linux & Command Line', desc: 'File system, bash scripting, networking commands, process management.' },
+          { title: 'Git & Version Control', desc: 'Git workflows, branching strategies, GitHub Actions basics.' },
+          { title: 'Containers with Docker', desc: 'Images, containers, Dockerfile, Docker Compose, container networking.' },
+          { title: 'Kubernetes (K8s)', desc: 'Pods, deployments, services, ingress, Helm charts — orchestrate at scale.' },
+          { title: 'Cloud Platforms — AWS / GCP / Azure', desc: 'EC2, S3, Lambda (AWS) or equivalent. Get AWS Solutions Architect cert.' },
+          { title: 'CI/CD Pipelines', desc: 'GitHub Actions, Jenkins, or GitLab CI — automate build, test, deploy.' },
+          { title: 'Infrastructure as Code', desc: 'Terraform basics — provision cloud resources with code.' },
+          { title: 'Monitoring & Logging', desc: 'Prometheus, Grafana, ELK Stack — observe your systems.' },
+          { title: 'Placement Prep', desc: 'DevOps interview questions, scenario-based problems, certifications (AWS, CKA).' },
+        ]
+      },
+      security: {
+        icon: '🔐', title: 'Cybersecurity Roadmap',
+        subtitle: 'Protect systems, find vulnerabilities, become a security pro',
+        steps: [
+          { title: 'Networking Fundamentals', desc: 'TCP/IP, OSI model, DNS, HTTP, firewalls, VPNs — the language of the internet.' },
+          { title: 'Linux & Command Line', desc: 'Most security tools run on Linux. Get comfortable in Kali Linux.' },
+          { title: 'Programming Basics', desc: 'Python for scripting + Bash. Understand how code can be exploited.' },
+          { title: 'Ethical Hacking Fundamentals', desc: 'Reconnaissance, scanning, exploitation, post-exploitation. CEH/CompTIA framework.' },
+          { title: 'Web Application Security', desc: 'OWASP Top 10 — XSS, SQL injection, CSRF, broken auth. Practice on DVWA.' },
+          { title: 'CTF Challenges', desc: 'HackTheBox, TryHackMe, PicoCTF — hands-on hacking labs and competitions.' },
+          { title: 'Certifications', desc: 'CompTIA Security+, CEH, or OSCP — validates your skills to employers.' },
+          { title: 'Placement Prep', desc: 'Security interview questions, build a home lab, write writeups for CTF challenges.' },
+        ]
+      },
+      data: {
+        icon: '📊', title: 'Data Science Roadmap',
+        subtitle: 'Turn raw data into insights that drive decisions',
+        steps: [
+          { title: 'Statistics & Math', desc: 'Mean, median, distributions, hypothesis testing, probability — the core of data science.' },
+          { title: 'Python Fundamentals', desc: 'Python syntax, OOP basics, functions — essential before any data work.' },
+          { title: 'Data Manipulation', desc: 'NumPy & Pandas — clean, filter, transform, and aggregate datasets.' },
+          { title: 'Data Visualization', desc: 'Matplotlib, Seaborn, Plotly — tell stories with charts and graphs.' },
+          { title: 'SQL for Data', desc: 'SELECT, JOIN, GROUP BY, window functions — every data job needs SQL.' },
+          { title: 'Machine Learning', desc: 'scikit-learn — regression, classification, clustering, model evaluation.' },
+          { title: 'Real Datasets & Projects', desc: 'Kaggle competitions, EDA projects, end-to-end ML pipeline on real data.' },
+          { title: 'Placement Prep', desc: 'Case study interviews, SQL tests, statistics questions, build a portfolio on GitHub.' },
+        ]
+      },
+      game: {
+        icon: '🎮', title: 'Game Development Roadmap',
+        subtitle: 'Design, build and publish games from scratch',
+        steps: [
+          { title: 'Programming Fundamentals', desc: 'C# (Unity) or C++ (Unreal) — object-oriented programming, game loops.' },
+          { title: 'Choose Your Engine', desc: 'Unity for 2D/3D indie games, Unreal Engine for AAA-quality 3D games.' },
+          { title: '2D Game Basics', desc: 'Sprites, tilemaps, physics, collision detection, player movement.' },
+          { title: '3D Game Development', desc: 'Meshes, materials, lighting, camera control, 3D physics.' },
+          { title: 'Game Design Principles', desc: 'Level design, game loops, player motivation, balancing difficulty.' },
+          { title: 'Audio & Animation', desc: 'Sound effects, background music, character animations, cutscenes.' },
+          { title: 'Publish Your Game', desc: 'Build for PC (itch.io), Android (Play Store), or WebGL (browser games).' },
+          { title: 'Placement Prep', desc: 'Portfolio of 3+ games, contribute to game jams, apply to game studios & indie teams.' },
+        ]
+      },
+      design: {
+        icon: '🎨', title: 'UI/UX Design Roadmap',
+        subtitle: 'Design interfaces users love — from wireframe to prototype',
+        steps: [
+          { title: 'Design Fundamentals', desc: 'Color theory, typography, spacing, contrast, visual hierarchy — the designers vocabulary.' },
+          { title: 'Learn Figma', desc: 'Frames, components, auto-layout, design systems, prototyping — industry standard tool.' },
+          { title: 'UX Research', desc: 'User interviews, surveys, personas, empathy maps — design for real humans.' },
+          { title: 'Wireframing & Prototyping', desc: 'Lo-fi wireframes → hi-fi mockups → interactive prototypes for usability testing.' },
+          { title: 'Design Systems', desc: 'Build reusable component libraries, style guides, design tokens.' },
+          { title: 'Usability Testing', desc: 'A/B testing, user testing sessions, heatmaps — validate your designs with data.' },
+          { title: 'Build a Portfolio', desc: '3-5 case studies showcasing your design process, not just final screens.' },
+          { title: 'Placement Prep', desc: 'Design challenges, portfolio review, behavioral + design interview prep.' },
+        ]
+      }
+    };
+
+    function openModal(domain) {
+      const data = roadmaps[domain];
+      const stepsHtml = data.steps.map((s, i) => `
+        <div class="roadmap-step">
+          <div class="rs-num">${i + 1}</div>
+          <div class="rs-content">
+            <div class="rs-title">${s.title}</div>
+            <div class="rs-desc">${s.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('modalContent').innerHTML = `
+        <div class="modal-domain-icon">${data.icon}</div>
+        <div class="modal-title">${data.title}</div>
+        <div class="modal-subtitle">${data.subtitle}</div>
+        <div class="roadmap-steps">${stepsHtml}</div>
+      `;
+
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('modal')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModalDirect();
+    });
+  </script>
+</body>
+</html>
